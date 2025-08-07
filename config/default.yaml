@@ -1,0 +1,149 @@
+# Default configuration for Eye-Tracking Analysis Pipeline
+# Designed for multi-site collaborative projects
+
+# Experiment parameters
+experiment:
+  name: "MultiSite_EyeTracking"
+  description: "Eye-tracking analysis for multi-site collaborative projects"
+  modalities: ["MEG", "fMRI", "ECoG"]
+  version: "1.0.0"
+
+# Data paths (relative to project root)
+paths:
+  raw_data: "./data/raw"
+  processed_data: "./data/processed"
+  output: "./results"
+  logs: "./logs"
+  figures: "./figures"
+  reports: "./reports"
+
+# Screen and display parameters
+display:
+  screen_resolution: [1920, 1080]
+  screen_sizes:
+    SITE1: [78.7, 44.6]  # cm
+    SITE2: [64.0, 36.0]
+    SITE3: [69.8, 39.3]
+    SITE4: [58.5, 32.9]
+    SITE5: [34.5, 19.5]
+    SITE6: [53.0, 30.0]
+    SITE7: [41.0, 26.0]
+  viewing_distances:
+    SITE1: 119  # cm
+    SITE2: 100
+    SITE3: 144
+    SITE4: 123
+    SITE5: 80
+    SITE6: 69.5
+    SITE7: 71
+
+# Analysis parameters
+analysis:
+  sampling_frequency: 500  # Hz
+  fixation_window: 3.0     # degrees
+  picture_size: 2.0        # degrees
+  pre_stim: 0.5            # seconds
+  post_stim: 3.0           # seconds
+  accepted_shift: 2.0      # degrees
+  trial_time_points: 1750  # calculated from pre_stim + post_stim * fs
+  
+  # Saccade detection parameters
+  saccade:
+    velocity_threshold: 30.0  # degrees/second
+    min_duration: 0.01        # seconds
+    max_duration: 0.1         # seconds
+    min_amplitude: 0.5        # degrees
+    
+  # Blink detection parameters
+  blink:
+    min_duration: 0.05        # seconds
+    max_duration: 0.5         # seconds
+    pupil_threshold: 0.0      # minimum pupil size
+    
+  # Fixation detection parameters
+  fixation:
+    min_duration: 0.1         # seconds
+    max_dispersion: 2.0       # degrees
+    velocity_threshold: 30.0  # degrees/second
+
+# Quality control parameters
+quality_control:
+  min_fixation_percent: 0.7
+  max_blink_rate: 0.1
+  min_trial_count: 50
+  max_missing_data: 0.2
+  min_data_quality: 0.8
+  reference_angle: 3.0  # degrees for fixation quality assessment
+
+# Event types and triggers
+events:
+  event_types:
+    relevance: ["Target", "NonTarget", "Irrelevant"]
+    duration: ["Short", "Medium", "Long"]
+    orientation: ["Center", "Left", "Right"]
+    category: ["Face", "Object", "Letter", "False"]
+  
+  # Stimulus mapping
+  stimuli:
+    faces: [1, 20]      # trigger IDs 1-20
+    objects: [21, 40]   # trigger IDs 21-40
+    letters: [41, 60]   # trigger IDs 41-60
+    false_fonts: [61, 80]  # trigger IDs 61-80
+    
+  # Trial mapping
+  trial_ids: [111, 148]  # trial trigger IDs
+
+# Processing options
+processing:
+  parallel: true
+  n_jobs: 4
+  memory_limit: "4GB"
+  save_intermediate: false
+  overwrite: false
+  
+# Visualization parameters
+visualization:
+  dpi: 300
+  figure_size: [12, 8]
+  colormap: "viridis"
+  save_formats: ["png", "pdf"]
+  style: "seaborn-v0_8"
+  
+  # Plotting parameters
+  plots:
+    heatmap_bins: 160
+    fixation_density_scale: 20
+    time_series_smoothing: 0.05
+    
+# Statistics parameters
+statistics:
+  alpha: 0.05
+  multiple_comparison_correction: "fdr_bh"
+  effect_size_method: "cohens_d"
+  bootstrap_samples: 1000
+  
+# Output options
+output:
+  save_raw_data: true
+  save_processed_data: true
+  save_analysis_results: true
+  save_quality_reports: true
+  save_figures: true
+  save_statistics: true
+  
+  # File formats
+  data_format: "csv"
+  results_format: "json"
+  figures_format: ["png", "pdf"]
+  
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "pipeline.log"
+  console: true
+  
+# Subjects to skip (known issues)
+subjects_to_skip:
+  - "SUBJECT_EXCLUDE_1"
+  - "SUBJECT_EXCLUDE_2" 
